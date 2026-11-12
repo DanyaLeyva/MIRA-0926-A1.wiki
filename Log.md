@@ -200,7 +200,7 @@ more reliably.
 
 ## Week 6 - Documentation and Working Pipeline
 #### Date: Sept. 28 - October. 4
-##### Status: In Progress
+
 
 ### What I Worked On So Far
 - Organized the GitHub project documentation.
@@ -264,3 +264,202 @@ analysis pipeline is functioning.
 The goal is to enter Week 7 with the first end-to-end version of the
 MIRA vision pipeline functioning so that movement recognition and
 controlled testing can begin.
+
+## Week 7 - Initial Webcam Integration
+
+#### Date: Oct. 5 - Oct. 11
+
+### What I Worked On
+
+- Continued developing the first working computer-vision pipeline for MIRA.
+- Configured the Python development environment and installed the necessary libraries.
+- Began implementing live webcam input using OpenCV.
+- Created the initial camera module within the project's modular structure.
+- Investigated how MediaPipe could be integrated into the camera pipeline.
+
+### What Happened
+
+The initial webcam implementation provided a starting point for processing live video frames. This was an important step because MIRA needs to capture and analyze movement in real time.
+
+I also began organizing the computer-vision components so that camera input and pose detection could be developed separately.
+
+### Decisions
+
+I decided to continue using OpenCV for camera input and MediaPipe for human pose estimation.
+
+Keeping these components separate would make it easier to troubleshoot problems and introduce additional movement-analysis features later.
+
+### Next Steps
+
+- Integrate MediaPipe pose detection.
+- Display body landmarks on camera frames.
+- Test the pipeline using the MacBook webcam.
+
+---
+
+## Week 8 - Pose Detection and Skeleton Visualization
+
+#### Date: Oct. 12 - Oct. 18
+
+### What I Worked On
+
+- Continued developing the pose-detection module.
+- Integrated MediaPipe Pose Landmarker into the camera pipeline.
+- Worked on extracting body landmark coordinates.
+- Implemented visualization of detected landmarks and skeleton connections.
+- Investigated how landmark visibility affects tracking.
+
+### What Happened
+
+The pose-estimation pipeline was able to identify human body landmarks from webcam input.
+
+Displaying the landmarks and their connections made it easier to observe how the system interpreted different body positions.
+
+I also identified that the quality of landmark tracking could vary depending on body position and whether certain joints were visible.
+
+### Decisions
+
+I decided that the initial system should prioritize reliable landmark detection and visualization before implementing more advanced movement recognition.
+
+### Next Steps
+
+- Improve skeleton visualization.
+- Investigate tracking stability.
+- Begin developing basic joint-angle measurements.
+
+---
+
+## Week 9 - Joint-Angle Measurement Development
+
+#### Date: Oct. 19 - Oct. 25
+
+### What I Worked On
+
+- Investigated how body landmarks could be used to calculate joint angles.
+- Developed a separate module for joint-angle calculations.
+- Focused on the elbow as the first joint to measure.
+- Examined how shoulder, elbow, and wrist coordinates could be used to calculate an angle.
+- Considered how the measurements could be displayed during live camera tracking.
+
+### What Happened
+
+The joint-angle calculation component established a way to turn pose landmarks into numerical measurements.
+
+This was important because MIRA needs to do more than detect a person. It also needs to analyze movement using measurable information.
+
+### Decisions
+
+I decided to begin with elbow-angle measurements because they provide a relatively straightforward way to test the movement-analysis pipeline.
+
+### Next Steps
+
+- Integrate joint-angle calculations with the camera.
+- Display measurements in real time.
+- Test different arm positions.
+
+---
+
+## Week 10 - Tracking Stability and Visibility
+
+#### Date: Oct. 26 - Nov. 1
+
+### What I Worked On
+
+- Continued refining the real-time pose-tracking pipeline.
+- Investigated fluctuations in detected landmark positions.
+- Explored landmark smoothing to reduce visual jitter.
+- Added visibility checks to help determine whether joints could be measured.
+- Considered how partially obscured joints might affect measurement reliability.
+
+### What Happened
+
+During development, I identified that landmark positions could fluctuate even when the person was not moving significantly.
+
+This raised concerns about the reliability of joint-angle measurements because small changes in landmark positions could affect the calculated angles.
+
+I worked on incorporating smoothing and visibility checks to improve the stability of the pipeline.
+
+### Decisions
+
+I decided to use exponential moving average smoothing for landmark positions.
+
+I also decided that measurements should only be displayed when the required landmarks meet the visibility conditions.
+
+### Next Steps
+
+- Continue testing the smoothing implementation.
+- Evaluate elbow-angle tracking.
+- Improve skeleton visualization.
+
+---
+
+## Week 11 - Real-Time Movement Measurements
+
+#### Date: Nov. 2 - Nov. 8
+
+### What I Worked On
+
+- Continued integrating joint-angle calculations into the live camera pipeline.
+- Worked on displaying left and right elbow-angle measurements.
+- Refined landmark visibility checks.
+- Investigated tracking behavior when arms overlap or move outside the camera frame.
+- Developed color-coded skeleton connections to distinguish different body regions.
+
+### What Happened
+
+The pipeline progressed from displaying pose landmarks to providing real-time numerical measurements.
+
+Testing different arm positions also highlighted limitations when the arms crossed or when parts of the body became obscured.
+
+Color-coding the skeleton made it easier to visually distinguish the tracked limbs and identify potential tracking problems.
+
+### Decisions
+
+I decided to retain the current pose-estimation approach and focus on improving its reliability before introducing additional movement-recognition features.
+
+### Next Steps
+
+- Finish testing the updated visualization.
+- Verify left and right elbow-angle displays.
+- Commit the updated pipeline to GitHub.
+
+---
+
+## Week 12 - Pipeline Integration and GitHub Updates
+
+#### Date: Nov. 9 - Nov. 15
+
+##### Status: In Progress
+
+### What I Worked On
+
+- Tested the updated real-time pose-tracking pipeline.
+- Verified the color-coded skeleton connections.
+- Tested left and right elbow-angle measurements using the MacBook webcam.
+- Observed tracking behavior during different arm positions.
+- Reviewed limitations involving joint visibility and overlapping limbs.
+- Committed the updated source code to GitHub.
+- Created and merged the pull request for the initial pose-tracking pipeline.
+- Updated the GitHub milestones and created issues for the remaining development work.
+
+### What Happened
+
+MIRA now has a functioning initial pose-tracking pipeline that can detect human body landmarks, display skeleton connections, and calculate elbow angles in real time.
+
+Landmark smoothing has helped reduce visual jitter, although tracking inaccuracies are still noticeable when joints overlap or become partially obscured.
+
+The updated implementation was merged into the main GitHub branch, completing the Working Pipeline milestone.
+
+### Decisions
+
+I decided to move into the measurement evaluation and movement-recognition stages while continuing to improve tracking reliability.
+
+I also added a Public Deployment & Final Demonstration milestone to track the final application requirements.
+
+### Next Steps
+
+- Evaluate the accuracy of elbow-angle measurements.
+- Add knee and shoulder angle calculations.
+- Begin implementing predefined movement recognition.
+- Design controlled experiments.
+- Investigate options for publicly deploying MIRA.
