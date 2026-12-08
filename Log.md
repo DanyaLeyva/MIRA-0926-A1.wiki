@@ -463,3 +463,240 @@ I also added a Public Deployment & Final Demonstration milestone to track the fi
 - Begin implementing predefined movement recognition.
 - Design controlled experiments.
 - Investigate options for publicly deploying MIRA.
+
+
+---
+
+## Week 13 - Research Direction and Measurement Planning
+
+#### Date: Nov. 16 - Nov. 22
+
+### What I Worked On
+
+- Reviewed the current implementation and remaining project milestones.
+- Considered expanding the existing elbow-angle measurements to additional body joints.
+- Reconsidered the research direction with a greater emphasis on biomechanics and measurement reliability.
+- Identified potential limitations of relying on a single pose estimation model.
+
+### What Happened
+
+The existing pose-tracking pipeline provided a foundation for more quantitative movement analysis.
+
+The research direction began shifting toward investigating the reliability of pose estimation measurements rather than focusing primarily on movement classification.
+
+No new GitHub commits were recorded during this week.
+
+### Decisions
+
+The next development priority would be expanding the movement measurements and investigating their potential applications in biomechanics.
+
+### Next Steps
+
+- Expand joint-angle measurements.
+- Investigate biomechanical calculations.
+- Consider additional pose estimation methods.
+- Identify possible experimental datasets.
+
+---
+
+## Week 14 - Expanded Joint Measurements and Multi-Person Tracking
+
+#### Date: Nov. 23 - Nov. 29
+
+### What I Worked On
+
+- Expanded joint-angle measurements to eight body joints.
+- Added measurements for the left and right elbows, shoulders, hips, and knees.
+- Implemented landmark visibility filtering.
+- Developed multi-person tracking.
+- Added separate joint-angle display panels.
+- Continued refining the research direction toward biomechanical movement analysis.
+
+### What Happened
+
+MIRA progressed from basic elbow-angle measurements to a more comprehensive human movement analysis system.
+
+The expanded measurements provided additional information about upper- and lower-body movements.
+
+The updated implementation was merged into the main GitHub branch on November 29.
+
+### GitHub Progress
+
+Nov. 29:
+
+- `adff7c4` - Implement eight-joint angle measurements with visibility filtering
+- `270c332` - Update camera with multi-person tracking and joint-angle panels
+- `5ec846e` - Merge pull request #6
+
+### Decisions
+
+I decided to use joint-angle measurements as a foundation for additional biomechanical calculations.
+
+I also decided that measurements should be unavailable when the necessary landmarks cannot be reliably detected.
+
+### Next Steps
+
+- Implement torso inclination measurements.
+- Develop a simplified biomechanical hip-torque model.
+- Implement experimental data collection.
+- Integrate an additional pose estimation model.
+
+---
+
+## Week 15 - Biomechanical Modeling and Experimental Evaluation
+
+#### Date: Nov. 30 - Dec. 6
+
+### What I Worked On
+
+- Implemented torso inclination measurements.
+- Developed a simplified static hip-joint torque estimation model.
+- Implemented CSV data collection.
+- Integrated OpenPose as a second pose estimation method.
+- Selected rehabilitation and sports datasets.
+- Developed an offline video-processing pipeline.
+- Compared MediaPipe and OpenPose using identical video frames.
+- Implemented synchronized Kinect reference evaluation.
+- Investigated sports motion-capture synchronization.
+- Generated experimental graphs.
+- Implemented automated software tests.
+- Began developing the Streamlit web interface.
+
+### Research Direction
+
+The research question was refined to investigate how differences between markerless pose estimation models influence joint-angle measurements and simplified biomechanical calculations.
+
+The project now focuses on comparing MediaPipe and OpenPose in rehabilitation and sports movement environments.
+
+### What Happened
+
+MIRA successfully processed two external datasets:
+
+- ExeCheck - Forward lunge rehabilitation movement.
+- Pipelines Open Dataset - Countermovement jump sports movement.
+
+A total of 792 video frames were evaluated, producing 1,584 model inference records.
+
+MediaPipe and OpenPose were compared using measurement availability, inference time, mean absolute error, and root mean square error.
+
+The rehabilitation recording was successfully synchronized with its Kinect skeletal reference.
+
+However, reliable synchronization could not be established for the sports motion-capture recording.
+
+The automated testing suite was also completed, with all 25 tests passing.
+
+### Experimental Findings
+
+Rehabilitation:
+
+- MediaPipe mean inference time: 29.90 ms.
+- OpenPose mean inference time: 140.79 ms.
+- Hip-torque disagreement between models: 5.32 N·m MAE.
+- MediaPipe hip-torque reference error: 4.00 N·m MAE.
+- OpenPose hip-torque reference error: 7.13 N·m MAE.
+
+Sports:
+
+- MediaPipe mean inference time: 40.60 ms.
+- OpenPose mean inference time: 156.47 ms.
+- Hip-torque disagreement between models: 51.53 N·m MAE.
+
+The results demonstrate that differences between pose estimation models can influence subsequent biomechanical calculations.
+
+### GitHub Progress
+
+Dec. 3:
+
+- `7988b41` - Implement biomechanical torque estimation and CSV data collection
+
+Dec. 5:
+
+- `519d500` - Implement OpenPose pose estimation and biomechanical data collection
+- `42e799f` - Merge pull request #7
+
+Dec. 6:
+
+- `9a67247` - Implement external dataset evaluation and comparative analysis
+- `6925944` - Merge pull request #8
+- `1da13fc` - Implement synchronized Kinect reference evaluation and error analysis
+- `ed2c491` - Investigate sports motion capture data and synchronization limitations
+- `c3e8b6c` - Merge pull request #9
+- `9d2733b` - Implement 25 automated tests
+- `649d8b2` - Merge pull request #10
+- `4d5cf21` - Implement Streamlit web interface and image-based pose estimation
+
+### Decisions
+
+I decided to distinguish model disagreement from reference-based measurement accuracy.
+
+The sports experiment will be reported as a comparison between pose estimation models because reference synchronization could not be verified.
+
+The hip-torque calculations will be presented as simplified static estimates rather than actual measured joint torques.
+
+### Next Steps
+
+- Complete the Streamlit web application.
+- Publicly deploy MIRA.
+- Prepare the final project demonstration.
+- Update the GitHub documentation.
+- Continue writing the final research paper.
+
+---
+
+## Week 16 - Public Deployment and Final Research Documentation
+
+#### Date: Dec. 7 - Dec. 13
+
+##### Status: In Progress
+
+### What I Worked On
+
+- Integrated joint-angle measurements into the Streamlit web application.
+- Added torso inclination and simplified hip-torque estimation.
+- Integrated experimental graphs and research findings.
+- Configured dependencies for public deployment.
+- Resolved Linux graphics dependency issues.
+- Successfully deployed the MIRA web application.
+- Updated the GitHub README.
+- Expanded the Literature Review.
+- Documented the experimental datasets.
+- Updated the weekly research logs.
+- Prepared the final project presentation.
+
+### What Happened
+
+MIRA became publicly accessible through Streamlit Community Cloud.
+
+The web application allows users to upload an image and obtain pose estimation results, joint-angle measurements, torso inclination, and simplified hip-torque estimates.
+
+The application also provides access to the comparative experimental results.
+
+### Public Application
+
+https://mira-0926-a1.streamlit.app
+
+### GitHub Progress
+
+Dec. 7:
+
+- `1624b65` - Integrate biomechanical measurements and experimental results into web interface
+- `19d823d` - Configure dependencies for public web deployment
+- `284a737` - Add Linux graphics dependencies for MediaPipe deployment
+
+### Decisions
+
+The public application uses MediaPipe for image-based movement analysis.
+
+OpenPose remains part of the local experimental implementation, while its comparative research results are available through the public application.
+
+The final research paper will document the implementation, experimental methodology, results, limitations, and potential future applications.
+
+### Next Steps
+
+- Complete and submit the recorded project demonstration.
+- Complete the final research paper.
+- Finalize GitHub documentation.
+- Review experimental findings and limitations.
+- Submit the final project bundle.
+- Prepare for the final examination.
+
