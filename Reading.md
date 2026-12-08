@@ -266,3 +266,206 @@ The researchers use:
 - TD-Net is more advanced than what is necessary for the first working pipeline.
 
 - MIRA should first establish camera → pose → landmarks → measurements before adding action classification.
+
+
+## Paper 6 – Assessment of Monocular Human Pose Estimation Models for Clinical Movement Analysis
+
+### Citation
+
+[Assessment of Monocular Human Pose Estimation Models for Clinical Movement Analysis](https://www.nature.com/articles/s41598-025-22626-7)
+
+Rode, D., Dunkel, A., Willi, R., Wolf, P., Xiloyannis, M., & Riener, R. (2025). Assessment of monocular human pose estimation models for clinical movement analysis. Scientific Reports, 15, 38767. https://doi.org/10.1038/s41598-025-22626-7
+
+### Research Area
+
+Human Pose Estimation / Biomechanics / Clinical Movement Analysis / Computer Vision
+
+### Main Question
+
+How accurately and efficiently can monocular markerless human pose estimation models measure human movement compared with traditional optical motion capture systems?
+
+### Method
+
+The researchers evaluated 11 open-source pose estimation methods using the Physio2.2M dataset.
+
+The dataset contains approximately 2.2 million RGB frames collected from 25 participants performing physical exercises alongside marker-based motion capture measurements.
+
+The researchers compared joint-position errors, knee and elbow angles, measurement precision, and inference speed.
+
+### Key Findings
+
+The mean absolute error for two-dimensional knee-angle measurements ranged from 9.3 to 21.9 degrees.
+
+For two-dimensional elbow-angle measurements, the error ranged from 21.5 to 28.9 degrees.
+
+Direct pose estimation methods achieved inference speeds between 25 and 200 frames per second on the study's hardware.
+
+The results demonstrate that measurement accuracy varies considerably between models.
+
+### Relevance to MIRA
+
+This paper directly supports MIRA's comparative evaluation of MediaPipe and OpenPose.
+
+MIRA similarly investigates joint-angle measurements, processing performance, and measurement reliability using camera-based pose estimation.
+
+The study also supports investigating how errors in body landmark measurements may influence subsequent biomechanical calculations.
+
+### My Notes
+
+- Pose estimation accuracy should be evaluated rather than assumed.
+- Different models may produce different joint-angle measurements from the same movement.
+- Processing speed and measurement accuracy should be evaluated separately.
+- Camera perspective and occlusion are important limitations.
+- MIRA should distinguish experimental measurement errors from differences between models.
+
+
+## Paper 7 – Validation of OpenCap: A Low-Cost Markerless Motion Capture System for Lower-Extremity Kinematics During Return-to-Sport Tasks
+
+### Citation
+
+[Validation of OpenCap](https://pubmed.ncbi.nlm.nih.gov/38905926/)
+
+Turner, J. A., Chaaban, C. R., & Padua, D. A. (2024). Validation of OpenCap: A low-cost markerless motion capture system for lower-extremity kinematics during return-to-sport tasks. Journal of Biomechanics, 171, 112200. https://doi.org/10.1016/j.jbiomech.2024.112200
+
+### Research Area
+
+Markerless Motion Capture / Sports Biomechanics / Lower-Extremity Kinematics
+
+### Main Question
+
+How accurately can an affordable smartphone-based motion capture system measure lower-extremity joint movements during return-to-sport activities?
+
+### Method
+
+The researchers evaluated OpenCap by comparing its estimated lower-extremity kinematics with measurements obtained from an established optical motion capture system.
+
+The evaluation focused on movements associated with return-to-sport activities.
+
+### Key Findings
+
+The study provides an experimental evaluation of affordable camera-based motion capture for sports biomechanics.
+
+It highlights the importance of validating estimated joint movements against an established reference system before using them for biomechanical assessment.
+
+### Relevance to MIRA
+
+This paper supports MIRA's investigation of camera-based biomechanical measurements in sports applications.
+
+MIRA similarly evaluates joint-angle measurements during physical activity and investigates differences between pose estimation methods.
+
+Unlike OpenCap, MIRA's current biomechanical implementation uses two-dimensional measurements and a simplified hip-torque model.
+
+### My Notes
+
+- Consumer cameras provide an accessible approach to movement analysis.
+- Sports movements are an important application of markerless motion capture.
+- Reference measurements are necessary when evaluating accuracy.
+- MIRA should account for differences between rehabilitation and sports movements.
+- Two-dimensional and three-dimensional measurements should not be treated as equivalent.
+
+
+## Paper 8 – Reliability Assessment of Markerless Technologies in Biomechanical Motion Analysis: A Performance Comparison
+
+### Citation
+
+[Reliability Assessment of Markerless Technologies in Biomechanical Motion Analysis](https://doi.org/10.3389/fspor.2025.1712332)
+
+Balci, I. C., Sayin, I., Salturk, S., Gursoy, R., Ozsoy, U., Dogru, H. C., Akca, G., Eraslan, A., Sahin, O., Demircali, A. A., & Uvet, H. (2026). Reliability assessment of markerless technologies in biomechanical motion analysis: A performance comparison. Frontiers in Sports and Active Living, 7, 1712332. https://doi.org/10.3389/fspor.2025.1712332
+
+### Research Area
+
+Markerless Motion Capture / Biomechanics / Human Pose Estimation / Measurement Reliability
+
+### Main Question
+
+How reliably can different markerless motion capture technologies measure human movement compared with traditional marker-based motion capture?
+
+### Method
+
+The researchers compared several markerless technologies, including StereoLabs ZED 2i, MediaPipe 2D and 3D, and YOLOv8 Pose.
+
+An OptiTrack marker-based motion capture system was used as the reference.
+
+One participant performed controlled upper- and lower-limb movements.
+
+The researchers evaluated agreement using intraclass correlation coefficients and Bland-Altman analysis.
+
+### Key Findings
+
+The multi-camera StereoLabs ZED 2i configuration achieved an intraclass correlation coefficient of 0.92.
+
+The single stereo-camera configuration achieved a coefficient of 0.88, while MediaPipe 2D achieved 0.85.
+
+The findings indicate that measurement reliability depends on the selected technology and experimental configuration.
+
+### Relevance to MIRA
+
+This paper directly supports MIRA's investigation of markerless pose estimation reliability.
+
+MIRA compares MediaPipe and OpenPose to determine how differences in estimated body landmarks influence joint-angle measurements and simplified biomechanical calculations.
+
+The study also provides motivation for evaluating measurement reliability before using pose estimation outputs in downstream biomechanical models.
+
+### My Notes
+
+- Different markerless technologies can produce different movement measurements.
+- MediaPipe 2D demonstrates potential for accessible biomechanical analysis.
+- Reference measurements are important when evaluating reliability.
+- Results obtained under controlled conditions may not generalize to more complex movements.
+- MIRA should document the limitations of its experimental sample and biomechanical assumptions.
+
+
+## Paper 9 – Validation of Single-Camera MediaPipe BlazePose for Knee Joint Angle Measurement Across Multiple Functional Tasks
+
+### Citation
+
+[Validation of Single-Camera MediaPipe BlazePose for Knee Joint Angle Measurement Across Multiple Functional Tasks](https://pubmed.ncbi.nlm.nih.gov/42976294/)
+
+Yue, X., Gu, Y., & Yu, B. (2026). Validation of single-camera MediaPipe BlazePose for knee joint angle measurement across multiple functional tasks: Concurrent validity, interrater reliability, and exploratory test-retest reliability study. JMIR Rehabilitation and Assistive Technologies, 13, e102399. https://doi.org/10.2196/102399
+
+### Research Area
+
+Human Pose Estimation / Rehabilitation / Joint-Angle Measurement / Biomechanical Validation
+
+### Main Question
+
+How reliably can single-camera MediaPipe BlazePose estimate knee joint angles across different functional movements?
+
+### Method
+
+The researchers evaluated MediaPipe BlazePose Heavy using recordings of 15 healthy adults.
+
+Participants performed squats, sit-to-stand movements, and single-leg stance exercises.
+
+Static knee-angle estimates were compared with goniometer-set positions, while dynamic measurements were compared with Kinovea video annotations.
+
+The evaluation included mean absolute error, root mean square error, measurement availability, and intraclass correlation coefficients.
+
+### Key Findings
+
+MediaPipe produced usable dynamic measurements for 84.3% of the evaluated observations.
+
+Measurement agreement varied considerably between movement types, with squats demonstrating stronger agreement than single-leg stance.
+
+Static measurements produced a root mean square error of 15.49 degrees.
+
+The findings highlight the importance of landmark detection quality and movement-specific validation.
+
+### Relevance to MIRA
+
+This paper is directly relevant to MIRA's implementation of MediaPipe for joint-angle measurements.
+
+MIRA similarly uses landmark visibility filtering to reduce the inclusion of unreliable measurements.
+
+The study supports MIRA's decision to evaluate measurement availability alongside MAE, RMSE, and computational performance.
+
+It also provides context for understanding why different movements may produce different levels of measurement reliability.
+
+### My Notes
+
+- Measurement availability and measurement accuracy are different evaluation criteria.
+- Landmark confidence thresholds can influence experimental results.
+- MediaPipe performance may vary depending on movement complexity.
+- Missing measurements should be documented rather than treated as zero.
+- Joint-angle conventions must be consistent when comparing different measurement systems.
+- MIRA should not treat camera-based measurements as clinically validated without further investigation.
